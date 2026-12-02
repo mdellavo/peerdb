@@ -25,7 +25,7 @@ async def handler(request):
     return web.Response(text=json.dumps({
         "clients": [_project_client(client) for client in server.CLIENTS],
         "peers": [_project_peer(peer) for peer in server.PEERS],
-    }))
+    }, sort_keys=True, indent=4))
 
 
 async def main(addr, port):
